@@ -1,100 +1,270 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Physical AI Ops | Login</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #f3f6fc;
-      font-family: Arial, sans-serif;
-      color: #172554;
-    }
-    .login-card {
-      width: min(420px, 92%);
-      padding: 38px;
-      background: white;
-      border-radius: 18px;
-      box-shadow: 0 12px 40px #17255418;
-    }
-    .brand { font-size: 13px; font-weight: bold; color: #3563e9; }
-    h1 { font-size: 26px; margin: 18px 0 8px; }
-    p { color: #64748b; font-size: 14px; }
-    label { display: block; margin: 22px 0 8px; font-size: 13px; }
-    input {
-      width: 100%; padding: 13px; border: 1px solid #dbe2ef;
-      border-radius: 8px; font-size: 14px;
-    }
-    button {
-      width: 100%; margin-top: 25px; padding: 14px;
-      border: 0; border-radius: 8px; background: #172554;
-      color: white; font-weight: bold; cursor: pointer;
-    }
-    button:disabled { opacity: .6; cursor: wait; }
-    #message { margin-top: 16px; font-size: 13px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Physical AI Ops | Login</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+background: #f3f6fc;
+font-family: Arial, sans-serif;
+color: #172554;
+padding: 20px;
+}
+
+.login-card {
+width: 100%;
+max-width: 430px;
+padding: 40px;
+background: #ffffff;
+border-radius: 18px;
+box-shadow: 0 12px 40px rgba(23, 37, 84, 0.10);
+}
+
+/* Company Logo */
+.logo-container {
+display: flex;
+justify-content: center;
+align-items: center;
+margin-bottom: 28px;
+}
+
+.company-logo {
+width: 190px;
+max-height: 80px;
+object-fit: contain;
+}
+
+.brand {
+text-align: center;
+font-size: 12px;
+font-weight: bold;
+letter-spacing: 1.5px;
+color: #3563e9;
+margin-bottom: 15px;
+}
+
+h1 {
+font-size: 27px;
+text-align: center;
+margin-bottom: 10px;
+}
+
+.subtitle {
+text-align: center;
+color: #64748b;
+font-size: 14px;
+margin-bottom: 30px;
+}
+
+label {
+display: block;
+margin-bottom: 8px;
+font-size: 13px;
+font-weight: 600;
+}
+
+.input-group {
+margin-bottom: 20px;
+}
+
+input {
+width: 100%;
+padding: 14px;
+border: 1px solid #dbe2ef;
+border-radius: 8px;
+font-size: 14px;
+outline: none;
+transition: border 0.2s;
+}
+
+input:focus {
+border-color: #3563e9;
+}
+
+button {
+width: 100%;
+padding: 15px;
+border: none;
+border-radius: 8px;
+background: #172554;
+color: #ffffff;
+font-size: 15px;
+font-weight: bold;
+cursor: pointer;
+transition: background 0.2s;
+}
+
+button:hover {
+background: #3563e9;
+}
+
+button:disabled {
+opacity: 0.6;
+cursor: wait;
+}
+
+#message {
+margin-top: 18px;
+text-align: center;
+font-size: 13px;
+line-height: 1.5;
+}
+
+.footer {
+text-align: center;
+margin-top: 28px;
+font-size: 11px;
+color: #94a3b8;
+}
+
+@media (max-width: 480px) {
+.login-card {
+padding: 28px 22px;
+}
+
+.company-logo {
+width: 165px;
+}
+}
+</style>
 </head>
+
 <body>
-  <main class="login-card">
-    <div class="brand">PHYSICAL AI OPERATIONS</div>
-    <h1>Welcome back</h1>
-    <p>Sign in to access the Operations Portal.</p>
 
-    <form id="loginForm">
-      <label for="email">Email Address</label>
-      <input id="email" type="email" placeholder="Enter your email"
-             autocomplete="username" required>
+<main class="login-card">
 
-      <label for="password">Password</label>
-      <input id="password" type="password" placeholder="Enter your password"
-             autocomplete="current-password" required>
+<!-- Company Logo -->
+<div class="logo-container">
+<img
+src="https://www.desicrew.in/images/desicrew-logo.avif"
+alt="DesiCrew Logo"
+class="company-logo"
+>
+</div>
 
-      <button id="loginButton" type="submit">Sign In</button>
-    </form>
-    <div id="message" role="status"></div>
-  </main>
+<!-- Portal Heading -->
+<div class="brand">PHYSICAL AI OPERATIONS</div>
 
-  <script>
-    const SUPABASE_URL = "https://vhwaymopnwesrdrdgjfe.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_-kCuNTaImT-uOOym1YyTjQ_5AUTxs_G";
+<h1>Welcome Back</h1>
 
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
+<p class="subtitle">
+Sign in to access the Operations Portal.
+</p>
 
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
+<!-- Login Form -->
+<form id="loginForm">
 
-      const button = document.getElementById("loginButton");
-      const message = document.getElementById("message");
+<div class="input-group">
+<label for="email">Email Address</label>
 
-      button.disabled = true;
-      button.textContent = "Signing in...";
-      message.textContent = "";
+<input
+type="email"
+id="email"
+placeholder="Enter your email address"
+autocomplete="username"
+required
+>
+</div>
 
-      const { data, error } = await supabaseClient.auth.signInWithPassword({
-        email: document.getElementById("email").value.trim(),
-        password: document.getElementById("password").value
-      });
+<div class="input-group">
+<label for="password">Password</label>
 
-      if (error) {
-        message.style.color = "#dc2626";
-        message.textContent = error.message;
-      } else {
-        message.style.color = "#15803d";
-        message.textContent = "Login successful! Authentication is working.";
-      }
+<input
+type="password"
+id="password"
+placeholder="Enter your password"
+autocomplete="current-password"
+required
+>
+</div>
 
-      button.disabled = false;
-      button.textContent = "Sign In";
-    });
-  </script>
+<button type="submit" id="loginButton">
+Sign In
+</button>
+
+</form>
+
+<div id="message" role="status" aria-live="polite"></div>
+
+<div class="footer">
+© 2026 DesiCrew Solutions Pvt. Ltd.
+<br><br>
+Physical AI Operations Portal
+</div>
+
+</main>
+
+<script>
+// SUPABASE CONFIGURATION
+const SUPABASE_URL = "https://vhwaymopnwesrdrdgjfe.supabase.co";
+const SUPABASE_KEY = "sb_publishable_-kCuNTaImT-uOOym1YyTjQ_5AUTxs_G";
+
+const supabaseClient = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+// LOGIN FUNCTION
+document.getElementById("loginForm")
+.addEventListener("submit", async function(event) {
+
+event.preventDefault();
+
+const button = document.getElementById("loginButton");
+const message = document.getElementById("message");
+
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
+
+button.disabled = true;
+button.textContent = "Signing in...";
+message.textContent = "";
+
+try {
+const { data, error } =
+await supabaseClient.auth.signInWithPassword({
+email: email,
+password: password
+});
+
+if (error) {
+throw error;
+}
+
+message.style.color = "#15803d";
+message.textContent = "Login successful!";
+
+// Dashboard navigation will be added in the next stage.
+// Authentication is established, but no dashboard is connected yet.
+
+} catch (error) {
+
+message.style.color = "#dc2626";
+message.textContent = error.message;
+
+} finally {
+
+button.disabled = false;
+button.textContent = "Sign In";
+
+}
+});
+</script>
+
 </body>
 </html>
