@@ -6,210 +6,77 @@
 
 <title>Physical AI Ops | Login</title>
 
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<style>
-* {
-box-sizing: border-box;
-margin: 0;
-padding: 0;
-}
-
-body {
-min-height: 100vh;
-display: flex;
-justify-content: center;
-align-items: center;
-background: #f3f6fc;
-font-family: Arial, sans-serif;
-color: #172554;
-padding: 20px;
-}
-
-.login-card {
-width: 100%;
-max-width: 430px;
-padding: 40px;
-background: #ffffff;
-border-radius: 18px;
-box-shadow: 0 12px 40px rgba(23, 37, 84, 0.10);
-}
-
-/* Company Logo */
-.logo-container {
-display: flex;
-justify-content: center;
-align-items: center;
-margin-bottom: 28px;
-}
-
-.company-logo {
-width: 190px;
-max-height: 80px;
-object-fit: contain;
-}
-
-.brand {
-text-align: center;
-font-size: 12px;
-font-weight: bold;
-letter-spacing: 1.5px;
-color: #3563e9;
-margin-bottom: 15px;
-}
-
-h1 {
-font-size: 27px;
-text-align: center;
-margin-bottom: 10px;
-}
-
-.subtitle {
-text-align: center;
-color: #64748b;
-font-size: 14px;
-margin-bottom: 30px;
-}
-
-label {
-display: block;
-margin-bottom: 8px;
-font-size: 13px;
-font-weight: 600;
-}
-
-.input-group {
-margin-bottom: 20px;
-}
-
-input {
-width: 100%;
-padding: 14px;
-border: 1px solid #dbe2ef;
-border-radius: 8px;
-font-size: 14px;
-outline: none;
-transition: border 0.2s;
-}
-
-input:focus {
-border-color: #3563e9;
-}
-
-button {
-width: 100%;
-padding: 15px;
-border: none;
-border-radius: 8px;
-background: #172554;
-color: #ffffff;
-font-size: 15px;
-font-weight: bold;
-cursor: pointer;
-transition: background 0.2s;
-}
-
-button:hover {
-background: #3563e9;
-}
-
-button:disabled {
-opacity: 0.6;
-cursor: wait;
-}
-
-#message {
-margin-top: 18px;
-text-align: center;
-font-size: 13px;
-line-height: 1.5;
-}
-
-.footer {
-text-align: center;
-margin-top: 28px;
-font-size: 11px;
-color: #94a3b8;
-}
-
-@media (max-width: 480px) {
-.login-card {
-padding: 28px 22px;
-}
-
-.company-logo {
-width: 165px;
-}
-}
-</style>
-</head>
-
-<body>
-
-<main class="login-card">
-
-<!-- Company Logo -->
-<div class="logo-container">
-<img
-src="https://www.desicrew.in/images/desicrew-logo.avif"
-alt="DesiCrew Logo"
-class="company-logo"
->
-</div>
-
-<!-- Portal Heading -->
-<div class="brand">PHYSICAL AI OPERATIONS</div>
-
-<h1>Welcome Back</h1>
-
-<p class="subtitle">
-Sign in to access the Operations Portal.
-</p>
-
-<!-- Login Form -->
-<form id="loginForm">
-
-<div class="input-group">
-<label for="email">Email Address</label>
-
-<input
-type="email"
-id="email"
-placeholder="Enter your email address"
-autocomplete="username"
-required
->
-</div>
-
-<div class="input-group">
-<label for="password">Password</label>
-
-<input
-type="password"
-id="password"
-placeholder="Enter your password"
-autocomplete="current-password"
-required
->
-</div>
-
-<button type="submit" id="loginButton">
-Sign In
-</button>
-
-</form>
-
-<div id="message" role="status" aria-live="polite"></div>
-
-<div class="footer">
-© 2026 DesiCrew Solutions Pvt. Ltd.
-<br><br>
-Physical AI Operations Portal
-</div>
-
-</main>
-
 <script>
+const SUPABASE_URL =
+  "https://vpeggvqltflzyltklezw.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_J7AQ6QsQuLHDVtSD2N2iDw_NtS-oxUu";
+
+const DASHBOARD_URL =
+  "https://script.google.com/a/macros/desicrew.in/s/AKfycbzqMcXO1QGx72xSKxYAvNLg18lyLdlG-AfnZKcNKdD_mjuqsTQJWzg2LgLGRVx3hHA_jQ/exec";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.getElementById("loginForm")
+  .addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const button = document.getElementById("loginButton");
+    const message = document.getElementById("message");
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    button.disabled = true;
+    button.textContent = "Signing in...";
+    message.textContent = "";
+
+    try {
+
+      const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+          email: email,
+          password: password
+        });
+
+      if (error) throw error;
+
+      if (!data.session || !data.session.access_token) {
+        throw new Error("Unable to establish your login session.");
+      }
+
+      message.style.color = "#15803d";
+      message.textContent = "Login successful! Opening dashboard...";
+
+      // Transfer only the short-lived access token in the URL fragment.
+      // The fragment is not sent to the web server.
+      const dashboardUrl =
+        DASHBOARD_URL +
+        "#access_token=" +
+        encodeURIComponent(data.session.access_token);
+
+      window.location.replace(dashboardUrl);
+
+    } catch (error) {
+
+      message.style.color = "#dc2626";
+      message.textContent = error.message;
+
+      button.disabled = false;
+      button.textContent = "Sign In";
+    }
+
+  });
+</script>
+
 // SUPABASE CONFIGURATION
 const SUPABASE_URL = "https://vpeggvqltflzyltklezw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_J7AQ6QsQuLHDVtSD2N2iDw_NtS-oxUu";
@@ -247,8 +114,8 @@ throw error;
 }
 
 message.style.color = "#15803d";
-message.textContent = "Login successful!";
-
+message.textContent =
+  "Login successful! Opening dashboard...";
 // Dashboard navigation will be added in the next stage.
 // Authentication is established, but no dashboard is connected yet.
 
