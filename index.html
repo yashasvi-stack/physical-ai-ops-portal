@@ -324,33 +324,26 @@ document.getElementById("loginForm")
       "Login successful! Opening dashboard...";
 
 
-    // PASS ACCESS TOKEN TO DASHBOARD
+   // PASS ACCESS TOKEN TO DASHBOARD USING POST
 
-    const dashboardUrl =
-      DASHBOARD_URL +
-      "#access_token=" +
-      encodeURIComponent(data.session.access_token);
+const form = document.createElement("form");
 
+form.method = "POST";
+form.action = DASHBOARD_URL;
 
-    // REDIRECT TO GOOGLE APPS SCRIPT DASHBOARD
+const tokenInput = document.createElement("input");
 
-    alert("Redirect command is running!");
+tokenInput.type = "hidden";
+tokenInput.name = "access_token";
+tokenInput.value = data.session.access_token;
 
-    window.location.href = dashboardUrl;
+form.appendChild(tokenInput);
 
+document.body.appendChild(form);
 
-  } catch (error) {
+// SUBMIT TO GOOGLE APPS SCRIPT DASHBOARD
 
-    message.style.color = "#dc2626";
-
-    message.textContent = error.message;
-
-    button.disabled = false;
-
-    button.textContent = "Sign In";
-
-  }
-
+form.submit();
 });
 
 </script>
