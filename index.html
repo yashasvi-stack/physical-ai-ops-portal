@@ -38,8 +38,6 @@ body {
   box-shadow: 0 12px 40px rgba(23, 37, 84, 0.10);
 }
 
-/* Company Logo */
-
 .logo-container {
   display: flex;
   justify-content: center;
@@ -149,26 +147,18 @@ button:disabled {
 }
 
 </style>
-
 </head>
 
 <body>
 
 <main class="login-card">
 
-  <!-- Company Logo -->
-
   <div class="logo-container">
-
     <img
       src="https://www.desicrew.in/images/desicrew-logo.avif"
       alt="DesiCrew Logo"
-      class="company-logo"
-    >
-
+      class="company-logo">
   </div>
-
-  <!-- Portal Heading -->
 
   <div class="brand">
     PHYSICAL AI OPERATIONS
@@ -179,8 +169,6 @@ button:disabled {
   <p class="subtitle">
     Sign in to access the Operations Portal.
   </p>
-
-  <!-- Login Form -->
 
   <form id="loginForm">
 
@@ -193,8 +181,7 @@ button:disabled {
         id="email"
         placeholder="Enter your email address"
         autocomplete="username"
-        required
-      >
+        required>
 
     </div>
 
@@ -207,8 +194,7 @@ button:disabled {
         id="password"
         placeholder="Enter your password"
         autocomplete="current-password"
-        required
-      >
+        required>
 
     </div>
 
@@ -219,8 +205,6 @@ button:disabled {
   </form>
 
   <div id="message" role="status" aria-live="polite"></div>
-
-  <!-- Footer -->
 
   <div class="footer">
 
@@ -235,13 +219,11 @@ button:disabled {
 </main>
 
 
-<!-- ===================================
-     SUPABASE LOGIN AND DASHBOARD REDIRECT
-==================================== -->
-
 <script>
 
-// SUPABASE CONFIGURATION
+/****************************************************
+ * SUPABASE CONFIGURATION
+ ****************************************************/
 
 const SUPABASE_URL =
   "https://vpeggvqltflzyltklezw.supabase.co";
@@ -250,13 +232,17 @@ const SUPABASE_KEY =
   "sb_publishable_J7AQ6QsQuLHDVtSD2N2iDw_NtS-oxUu";
 
 
-// GOOGLE APPS SCRIPT DASHBOARD URL
+/****************************************************
+ * GOOGLE APPS SCRIPT DASHBOARD URL
+ ****************************************************/
 
 const DASHBOARD_URL =
   "https://script.google.com/a/macros/desicrew.in/s/AKfycbzqMcXO1QGx72xSKxYAvNLg18lyLdlG-AfnZKcNKdD_mjuqsTQJWzg2LgLGRVx3hHA_jQ/exec";
 
 
-// INITIALIZE SUPABASE
+/****************************************************
+ * INITIALIZE SUPABASE
+ ****************************************************/
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
@@ -264,7 +250,9 @@ const supabaseClient = window.supabase.createClient(
 );
 
 
-// LOGIN FUNCTION
+/****************************************************
+ * LOGIN FUNCTION
+ ****************************************************/
 
 document.getElementById("loginForm")
 .addEventListener("submit", async function(event) {
@@ -290,7 +278,7 @@ document.getElementById("loginForm")
 
   try {
 
-    // AUTHENTICATE USER WITH SUPABASE
+    // Authenticate user with Supabase.
 
     const { data, error } =
       await supabaseClient.auth.signInWithPassword({
@@ -304,8 +292,7 @@ document.getElementById("loginForm")
       throw error;
     }
 
-
-    // CHECK LOGIN SESSION
+    // Check login session.
 
     if (!data.session || !data.session.access_token) {
 
@@ -315,8 +302,7 @@ document.getElementById("loginForm")
 
     }
 
-
-    // LOGIN SUCCESS MESSAGE
+    // Display success message.
 
     message.style.color = "#15803d";
 
@@ -324,26 +310,41 @@ document.getElementById("loginForm")
       "Login successful! Opening dashboard...";
 
 
-   // PASS ACCESS TOKEN TO DASHBOARD USING POST
+    /************************************************
+     * SEND TOKEN TO GOOGLE APPS SCRIPT USING POST
+     ************************************************/
 
-const form = document.createElement("form");
+    const form = document.createElement("form");
 
-form.method = "POST";
-form.action = DASHBOARD_URL;
+    form.method = "POST";
+    form.action = DASHBOARD_URL;
+    form.target = "_top";
 
-const tokenInput = document.createElement("input");
+    const tokenInput = document.createElement("input");
 
-tokenInput.type = "hidden";
-tokenInput.name = "access_token";
-tokenInput.value = data.session.access_token;
+    tokenInput.type = "hidden";
+    tokenInput.name = "access_token";
+    tokenInput.value = data.session.access_token;
 
-form.appendChild(tokenInput);
+    form.appendChild(tokenInput);
 
-document.body.appendChild(form);
+    document.body.appendChild(form);
 
-// SUBMIT TO GOOGLE APPS SCRIPT DASHBOARD
+    // Submit the form to the Apps Script doPost().
+    form.submit();
 
-form.submit();
+  } catch (error) {
+
+    message.style.color = "#dc2626";
+
+    message.textContent = error.message;
+
+    button.disabled = false;
+
+    button.textContent = "Sign In";
+
+  }
+
 });
 
 </script>
